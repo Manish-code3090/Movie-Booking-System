@@ -1,4 +1,4 @@
-import apiError from "../util/error.util";
+import apiError from "../util/error.util.js";
 const authorize = (...roles) => {
     return (req, res, next) => {
         if (!roles.includes(req.user.role)) {

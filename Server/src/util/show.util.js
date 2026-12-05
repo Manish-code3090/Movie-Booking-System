@@ -1,6 +1,6 @@
-import Show from "../models/show.model.js";
+import Show from "../models/showsmodel.js";
 import Movie from "../models/movie.model.js";
-import Screen from "../models/screen.model.js";
+import Screen from "../models/screenmodel.js";
 import asyncHandler from "../util/asyncHandler.util.js";
 import apiError from "../util/error.util.js";
 

@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/usermodel.js";
-import refreshTokenModel from "../models/refreshToken.js";
+import RefreshToken from "../models/refreshToken.js";
 import {
   creatJti,
   encryptToken,
@@ -75,7 +75,7 @@ export const refreshAscessToken = asyncHandler(async (req, res) => {
   if (!refreshToken) throw new apiError("Unauthorized", 404);
   const decoded = jwt.verify(refreshToken, process.env.JWT_SECRET);
   const tokenHash = encryptToken(refreshToken);
-  const existingToken = await refreshTokenModel
+  const existingToken = await RefreshToken
     .findOne({ tokenHash, jti: decoded.jti })
     .populate("user");
   if (
@@ -98,7 +98,7 @@ export const Logout = asyncHandler(async (req, res) => {
   const token = req.cookies?.refresh_token;
   if (token) {
     const tokenHash = hashToken(token);
-    const doc = await RefreshToken.findOne({ tokenHash });
+    const doc = await RefreshToken.findOne({ tokenHash }); 
     if (doc && !doc.revokedAt) {
       doc.revokedAt = new Date();
       await doc.save();
