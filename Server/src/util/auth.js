@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import refreshTokenModel from '../models/refreshToken.js';
+import RefreshToken from '../models/refreshToken.js';
 import jwt from 'jsonwebtoken';
 import { log } from 'console';
 
@@ -41,7 +41,7 @@ export const setRefreshCookie = (res, payload) => {
 export const createRefreshToken = async (id,jti, ip,refreshToken, userAgent) => {
   const tokenHash = encryptToken(refreshToken);  
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); 
-  await refreshTokenModel.create({
+  await RefreshToken.create({
     user: id,
     tokenHash,
     jti,
