@@ -7,7 +7,7 @@ import {
   getShowById,
 } from "../controller/shows.controller.js";
 import authMiddleware from "../middlewares/auth.middleware.js";
-import authorized from "../middlewares/authorized.middleware.js";
+import authorized from "../middlewares/authorisation.middleware.js";
 const show_router = express.Router();
 // routes
 show_router.post(

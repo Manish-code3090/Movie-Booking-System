@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
 import apiError from "../util/error.util.js";
 
-export const verifyToken = (req, res, next) => {
+export default  verifyToken = (req, res, next) => {
     const [scheme, header_token]= req.headers.authorization ? req.headers.authorization.split(" ") : [null, null];
     const cookie_token = req.cookies.token;
 
