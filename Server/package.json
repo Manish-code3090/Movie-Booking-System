@@ -1,8 +1,8 @@
 {
   "type": "module",
   "scripts": {
-    "dev" : "nodemon app.js",
-    "start": "node app.js",
+    "dev" : "nodemon index.js",
+    "start": "node index.js",
     "lint": "eslint 'src/**/*.js'"
 
   },

@@ -28,17 +28,24 @@ export function AuthProvider({ children }) {
   }, [clear])
 
   const signIn = async (credentials) => {
-    const data = await authApi.login(credentials)
+   try{
+ const data = await authApi.login(credentials)
     setAccessToken(data.accessToken)
     setUser(data.user)
     return data.user
+   }catch (error) {
+    throw new Error(error.response?.data?.message || error.message || 'Login failed')
+   }
   }
 
   const signUp = async (details) => {
     const data = await authApi.register(details)
-    setAccessToken(data.accessToken)
-    setUser(data.user)
-    return data.user
+    console.log(data);
+    if(data.status>= 400) {
+    // Handle error response
+    throw new Error(data.message || 'Registration failed');
+    }
+    return data.message
   }
 
   const signOut = async () => {

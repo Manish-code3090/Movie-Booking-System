@@ -5,7 +5,7 @@ import MovieCard from '../components/MovieCard.jsx'
 import Status from '../components/Status.jsx'
 
 const genres = ['Action', 'Adventure', 'Comedy', 'Drama', 'Family', 'Horror', 'Romance', 'Sci-Fi', 'Thriller']
-const languages = ['Hindi', 'English', 'Tamil']
+const languages = ['Hindi', 'English', 'Bojpuri']
 
 export default function Home() {
   const { city } = useCity()

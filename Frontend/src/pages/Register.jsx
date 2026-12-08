@@ -5,7 +5,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 export default function Register() {
   const { signUp } = useAuth()
   const navigate = useNavigate()
-  const [form, setForm] = useState({ name: '', email: '', password: '', role: 'customer' })
+  const [form, setForm] = useState({ username: '', email: '', password: '', role: 'CUSTOMER' })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -15,9 +15,11 @@ export default function Register() {
     setBusy(true)
     setError('')
     try {
-      const user = await signUp(form)
-      navigate(user.role === 'owner' ? '/owner' : '/', { replace: true })
+    //  console.log("form data", form)
+      const message = await signUp(form)
+      navigate('/login', { replace: true })
     } catch (err) {
+      console.error(err)
       setError(err.response?.data?.message || err.message || 'Registration failed')
     } finally {
       setBusy(false)
@@ -28,8 +30,8 @@ export default function Register() {
     <div className="auth-card">
       <h1>Create account</h1>
       <label>
-        Name
-        <input type="text" value={form.name} onChange={update('name')} autoComplete="name" />
+        Username
+        <input type="text" value={form.username} onChange={update('username')} autoComplete="username" />
       </label>
       <label>
         Email
@@ -42,11 +44,11 @@ export default function Register() {
       <label>
         Account type
         <select value={form.role} onChange={update('role')}>
-          <option value="customer">Customer</option>
-          <option value="owner">Theatre owner</option>
+          <option value="CUSTOMER">Customer</option>
+          <option value="THEATRE_OWNER">Theatre owner</option>
         </select>
       </label>
-      {error && <p className="status-box error" role="alert">{error}</p>}
+      {error && <p className="status-box error" role="alert">{"Error occurred"}</p> }
       <button type="button" className="primary" disabled={busy} onClick={submit}>{busy ? 'Creating…' : 'Create account'}</button>
       <p>Already registered? <Link to="/login">Log in</Link></p>
     </div>

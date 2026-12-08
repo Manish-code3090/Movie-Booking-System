@@ -16,7 +16,7 @@ export default function Login() {
     setError('')
     try {
       const user = await signIn({ email, password })
-      const fallback = user.role === 'owner' ? '/owner' : user.role === 'admin' ? '/admin' : '/'
+      const fallback = user.role === 'THEATRE_OWNER' ? '/owner' : user.role === 'ADMIN' ? '/admin' : '/'
       navigate(location.state?.from || fallback, { replace: true })
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Login failed')

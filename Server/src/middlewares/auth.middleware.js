@@ -3,7 +3,7 @@ import apiError from "../util/error.util.js";
 
 export default function verifyToken(req, res, next) {
     const [scheme, header_token]= req.headers.authorization ? req.headers.authorization.split(" ") : [null, null];
-    const cookie_token = req.cookies.token;
+    const cookie_token = req.cookies.refreshToken;
 
     const token = scheme === "Bearer" && header_token ? header_token : cookie_token;
     if (!token) {

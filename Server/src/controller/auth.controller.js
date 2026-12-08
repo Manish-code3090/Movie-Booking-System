@@ -16,42 +16,51 @@ import apiError from "../util/error.util.js";
 
 // register function
 export const register = asyncHandler(async (req, res) => {
-  const { username, email, password } = req.body;
+  const { username, email, password, role } = req.body;
   if (username && email && password) {
+   // console.log("Received registration data:", { username, email, password }); // Log the received data for debugging
     const existingUser = await User.findOne({ email });
+   // console.log("Existing user check:", existingUser); // Log the existing user for debugging
     if (existingUser) {
       throw new apiError("User already exists", 400);
     }
     const hash = await bcrypt.hash(password, 10);
+    let user_role = role  ? role : "CUSTOMER"; 
+    user_role = user_role.toUpperCase();
     const newUser = new User({
       username,
       email,
       hash_password: hash,
+      role: user_role,
     });
     const user = await newUser.save();
+ //   console.log("User saved to database:", user); // Log the saved user for debugging
     if (!user) {
       throw new apiError("Unable to save user", 500);
     }
     console.log("User successfully created", user);
     return res.status(201).json({
       message: "User created",
-      user: { username, email },
     });
   }
+ // console.log("Missing required fields in registration request:", req.body); // Log missing fields for debugging
+  return res.status(400).json({ message: "Missing required fields" });
 });
 
 // login function
 export const login = asyncHandler(async (req, res) => {
-  const { username, email, password } = req.body;
+  const { email, password } = req.body;
+  console.log("Login request received:", { email, password }); // Log the received data for debugging
   // finding user with email and username
-  const user = await User.findOne({ email, username });
+  const user = await User.findOne({email});
+  console.log("User found in database:", user); // Log the found user for debugging
   if (!user) {
     throw new apiError("Wrong credentials", 404);
   }
   const match = await bcrypt.compare(password, user.hash_password);
-
+console.log("Password match result:", match); // Log the password match result for debugging
   // if crediential is correct then create access token and refresh token
-  if (username == user.username && match) {
+  if (user && match) {
     const ascessToken = signAccessToken(user);
     const jti = creatJti();
     const refreshToken = signRefreshToken(user, jti);
@@ -63,8 +72,13 @@ export const login = asyncHandler(async (req, res) => {
       req.headers["user-agent"] || " ",
     );
     setRefreshCookie(res, refreshToken);
-    //console.log("Login successfull",ascessToken); // testing purpose
-    return res.status(200).json({ message: "Login successfull", ascessToken });
+    // console.log("Login successfull",ascessToken); // testing purpose
+    const responseUser = {
+      username: user.username,
+      email: user.email,
+      role: user.role,
+    }
+    return res.status(200).json({ message: "Login successfull", user: responseUser, ascessToken });
   }
   // if credintial is wrong then send error message
   throw new apiError("Wrong credentials", 404);
@@ -91,19 +105,24 @@ export const refreshAscessToken = asyncHandler(async (req, res) => {
     req,
     res,
   );
-  return res.status(200).json({ ascessToken: newAscessToken });
+  const responseUser = {
+    username: existingToken.user.username,
+  email: existingToken.user.email,
+    role: existingToken.user.role,
+  }
+  return res.status(200).json({ ascessToken: newAscessToken, user: responseUser });
 });
 
 export const Logout = asyncHandler(async (req, res) => {
-  const token = req.cookies?.refresh_token;
+  const token = req.cookies?.refreshToken;
   if (token) {
-    const tokenHash = hashToken(token);
+    const tokenHash = encryptToken(token);
     const doc = await RefreshToken.findOne({ tokenHash }); 
     if (doc && !doc.revokedAt) {
       doc.revokedAt = new Date();
       await doc.save();
     }
   }
-  res.clearCookie("refresh_token", { path: "/api/auth/refresh" });
+  res.clearCookie("token", { path: "/api/auth/refresh" });
   res.json({ message: "Logged out" });
 });
