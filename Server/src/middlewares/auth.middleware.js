@@ -17,3 +17,4 @@ export default function verifyToken(req, res, next) {
         throw new apiError("Invalid token", 401);
     }
 }
+

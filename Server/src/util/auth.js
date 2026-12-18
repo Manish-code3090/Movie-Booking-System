@@ -1,7 +1,6 @@
 import crypto from 'crypto';
 import RefreshToken from '../models/refreshToken.js';
 import jwt from 'jsonwebtoken';
-import { log } from 'console';
 
 export const encryptToken = (token) => {
     return crypto.createHash('sha256').update(token).digest('hex');
@@ -15,6 +14,7 @@ export const signRefreshToken = (user, jti) => {
 const payload = {
     id : user._id,
     email : user.email,
+    role : user.role,
     jti
 }
 return jwt.sign(payload, process.env.JWT_SECRET, {expiresIn : "7d"});
@@ -38,11 +38,12 @@ export const setRefreshCookie = (res, payload) => {
   });
 };
 
-export const createRefreshToken = async (id,jti, ip,refreshToken, userAgent) => {
+export const createRefreshToken = async (id,role, jti, ip,refreshToken, userAgent) => {
   const tokenHash = encryptToken(refreshToken);  
   const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000); 
   await RefreshToken.create({
     user: id,
+    role: role,
     tokenHash,
     jti,
     expiresAt,
@@ -63,7 +64,7 @@ export const rotateRefreshToken = async (existingToken, user, req,res) => {
   const newRefreshToken = signRefreshToken(user, newJti);
   //console.log("new refresh token", newRefreshToken);
   const newascessToken = signAccessToken(user);
-  await createRefreshToken( user._id, newJti, req.ip, newRefreshToken,req.headers['user-agent'] || ' ');
+  await createRefreshToken( user._id,user.role, newJti, req.ip, newRefreshToken,req.headers['user-agent'] || ' ');
   setRefreshCookie(res, newRefreshToken);
   return newascessToken;
 }

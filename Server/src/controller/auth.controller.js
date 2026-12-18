@@ -14,7 +14,7 @@ import {
 import asyncHandler from "../util/asyncHandler.util.js";
 import apiError from "../util/error.util.js";
 
-// register function
+// register function for new user
 export const register = asyncHandler(async (req, res) => {
   const { username, email, password, role } = req.body;
   if (username && email && password) {
@@ -27,6 +27,9 @@ export const register = asyncHandler(async (req, res) => {
     const hash = await bcrypt.hash(password, 10);
     let user_role = role  ? role : "CUSTOMER"; 
     user_role = user_role.toUpperCase();
+    if ([ "ADMIN", "SUPER_ADMIN"].includes(user_role)) {
+      throw new apiError("Invalid role specified", 400);
+    }
     const newUser = new User({
       username,
       email,
@@ -46,6 +49,43 @@ export const register = asyncHandler(async (req, res) => {
  // console.log("Missing required fields in registration request:", req.body); // Log missing fields for debugging
   return res.status(400).json({ message: "Missing required fields" });
 });
+
+export const registerAdmin = asyncHandler(async (req, res)=>{
+  const {superAdminEmail, superAdminPassword,  username, email, password, role } = req.body;
+  
+if (superAdminEmail !== process.env.SUPER_ADMIN_EMAIL || superAdminPassword !== process.env.SUPER_ADMIN_PASSWORD) {
+    throw new apiError("Unauthorized: Invalid super admin credentials", 401);
+  }
+
+  if (username && email && password) {
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      throw new apiError("User already exists", 400);
+    }
+    const hash = await bcrypt.hash(password, 10);
+    let user_role = role  ? role : "ADMIN"; 
+    user_role = user_role.toUpperCase();
+    if (![ "ADMIN", "SUPER_ADMIN"].includes(user_role)) {
+      throw new apiError("Invalid role specified", 400);
+    }
+
+    const newUser = new User({
+      username,
+      email,
+      hash_password: hash,
+      role: user_role,
+    });
+    const user = await newUser.save();
+    if (!user) {
+      throw new apiError("Unable to save user", 500);
+    }
+    console.log("Admin user successfully created", user);
+    return res.status(201).json({
+      message: "Admin user created",
+    });
+  }
+  return res.status(400).json({ message: "Missing required fields" });
+})
 
 // login function
 export const login = asyncHandler(async (req, res) => {

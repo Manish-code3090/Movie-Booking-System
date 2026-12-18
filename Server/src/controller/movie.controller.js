@@ -21,7 +21,6 @@ const getMovieById = asyncHandler(async (req, res) => {
 })
 
 const createMovie = asyncHandler(async (req, res) => {
-
   const movieData = req.body;
   console.log("Movie data:", movieData);
   const posterPath = req.file ? req.file.path : null; // Assuming the image is sent as a file in the request
@@ -43,6 +42,7 @@ const createMovie = asyncHandler(async (req, res) => {
   await fs.unlink(posterPath); // Delete the temporary file after uploading
   res.status(201).json({"movie has been created":createdMovie._id});
 });
+
 
 const updateMovie = asyncHandler(async (req, res) => {
   const { id } = req.params;

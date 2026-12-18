@@ -13,6 +13,7 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import OwnerDashboard from './pages/OwnerDashboard.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
+import AddMovie from './pages/AddMovie.jsx'
 
 export default function App() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
       <Route element={<ProtectedRoute roles={['ADMIN']} />}>
         <Route element={<AdminLayout />}>
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/movies/create" element={<AddMovie/>} />
         </Route>
       </Route>
     </Routes>
