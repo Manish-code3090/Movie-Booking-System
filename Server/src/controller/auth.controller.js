@@ -106,6 +106,7 @@ console.log("Password match result:", match); // Log the password match result f
     const refreshToken = signRefreshToken(user, jti);
     await createRefreshToken(
       user._id,
+      user.role,
       jti,
       req.ip,
       refreshToken,

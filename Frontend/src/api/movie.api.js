@@ -6,7 +6,7 @@ export const getMovies = async ({ city, search = '', genre = '', language = '', 
 }
 
 export const getMovie = async (movieId) => {
-  const { data } = await api.get(`api/movies/${movieId}`)
+  const { data } = await api.get(`api/movie/${movieId}`)
   return data
 }
 
@@ -19,7 +19,7 @@ export const uploadPoster = async (movieId, file) => {
   const formData = new FormData()
   formData.append('poster', file)
 
-  const { data } = await api.post(`api/movies/${movieId}/poster`, formData, {
+  const { data } = await api.post(`api/movie/${movieId}/poster`, formData, {
     headers: {
       'Content-Type': 'multipart/form-data',
     },
