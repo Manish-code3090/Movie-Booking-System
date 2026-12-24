@@ -129,6 +129,7 @@ export const refreshAscessToken = asyncHandler(async (req, res) => {
   const { refreshToken } = req.cookies;
   if (!refreshToken) throw new apiError("Unauthorized", 404);
   const decoded = jwt.verify(refreshToken, process.env.JWT_SECRET);
+  console.log("Decoded refresh token:", decoded); // Log the decoded token for debugging
   const tokenHash = encryptToken(refreshToken);
   const existingToken = await RefreshToken
     .findOne({ tokenHash, jti: decoded.jti })
@@ -138,7 +139,7 @@ export const refreshAscessToken = asyncHandler(async (req, res) => {
     existingToken.revokedAt ||
     existingToken.expiresAt < new Date()
   ) {
-    throw new apiError("Unauthorized", 401);
+    throw new apiError("Token invalid or expired", 401);
   }
   const newAscessToken = await rotateRefreshToken(
     existingToken,

@@ -553,10 +553,12 @@ h3 {
 
 .poster {
   position: relative;
-  width: 100%;
-  aspect-ratio: 2 / 3;
+  width: 200px;
+  height: 300px;
+  flex-shrink: 0;
   overflow: hidden;
   background: #252938;
+  border-radius: 8px;
 }
 
 .poster img {

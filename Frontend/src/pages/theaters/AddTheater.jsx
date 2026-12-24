@@ -1,5 +1,5 @@
-
 import React, { useState } from 'react';
+import {createTheater} from "../../api/theater.api.js";
 import '../../styles/Theater.css';
 
 function AddTheater() {
@@ -40,7 +40,7 @@ function AddTheater() {
 
     try {
       setStatus('Submitting...');
-
+      await createTheater(theaterData);
       console.log(theaterData);
       setStatus('Theater submitted successfully!');
 
@@ -93,12 +93,12 @@ function AddTheater() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="city">City ID</label>
+            <label htmlFor="city">City</label>
             <input
               id="city"
               name="city"
               type="text"
-              placeholder="Enter city ID"
+              placeholder="Enter city name"
               value={form.city}
               onChange={handleChange}
               required

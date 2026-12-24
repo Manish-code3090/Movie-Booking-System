@@ -5,6 +5,7 @@ import { getShows } from '../api/theatre.api.js'
 import { useCity } from '../context/CityContext.jsx'
 import TheatreCard from '../components/TheatreCard.jsx'
 import Status from '../components/Status.jsx'
+import '../index.css'
 
 const toDateKey = (date) => {
   const month = String(date.getMonth() + 1).padStart(2, '0')
@@ -74,13 +75,23 @@ export default function MovieDetails() {
         {movie && (
           <section className="movie-info">
             <div className="poster" style={{ background: `linear-gradient(160deg, hsl(${movie.hue}, 70%, 45%), hsl(${movie.hue + 30}, 60%, 14%))` }}>
-              <span>{movie.title}</span>
+                <img
+    src={movie.posterUrl}
+    alt={movie.title}
+    style={{
+      width: "100%",
+      height: "100%",
+      objectFit: "cover",
+      display: "block"
+    }}
+  />
+              {/* <span>{movie.title}</span> */}
             </div>
             <div className="movie-text">
               <h1>{movie.title}</h1>
-              <p className="meta">{movie.genres.join(', ')} · {movie.language} · {movie.duration} min · {movie.rating.toFixed(1)} / 10</p>
-              <p>{movie.description}</p>
-              <p className="cast">Cast: {movie.cast.join(', ')}</p>
+              <p className="meta">{movie?.genres?.join(', ')} · {movie?.language} · {movie?.duration} min · {movie?.rating?.toFixed(1)} / 10</p>
+              <p>{movie?.description}</p>
+              <p className="cast">Cast: {movie?.cast?.join(', ')}</p>
             </div>
           </section>
         )}
