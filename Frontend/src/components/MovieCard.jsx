@@ -4,7 +4,7 @@ import '../index.css'
 
 export default function MovieCard({ movie }) {
   return (
-    <Link to={`/movies/${movie.id}`} className="movie-card">
+    <Link to={`/movies/${movie._id}`} className="movie-card">
       <div className="poster">
         <img
           src={movie.posterUrl}

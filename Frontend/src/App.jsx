@@ -1,6 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import CustomerLayout from './layouts/CustomerLayout.jsx'
 import OwnerLayout from './layouts/OwnerLayout.jsx'
+import AddTheater from './pages/theaters/AddTheater.jsx'
 import AdminLayout from './layouts/AdminLayout.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import GuestRoute from './routes/GuestRoute.jsx'
@@ -34,6 +35,7 @@ export default function App() {
       <Route element={<ProtectedRoute roles={['THEATRE_OWNER']} />}>
         <Route element={<OwnerLayout />}>
           <Route path="/owner" element={<OwnerDashboard />} />
+          <Route path="/owner/theatres/create" element={<AddTheater />} />
         </Route>
       </Route>
       <Route element={<ProtectedRoute roles={['ADMIN']} />}>

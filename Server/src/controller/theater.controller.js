@@ -1,5 +1,5 @@
-import Theatre from "../models/theatermodel";
-import User from "../models/usermodel";
+import Theatre from "../models/theatermodel.js";
+import User from "../models/usermodel.js";
 import asyncHandler from "../util/asyncHandler.util.js";
 import apiError from "../util/error.util.js";
 
@@ -24,15 +24,20 @@ const createTheater = asyncHandler(async (req, res) => {
   const { name, address, city, location } = req.body;
   if (!name || !address || !city || !location)
     throw new apiError("Missing required fields", 400);
-
-  const owner = req.user._id; // Assuming you have user authentication and the user ID is available in req.user
-  const newTheater = new Theatre({
+if(req.user.role !== "THEATRE_OWNER") {
+    throw new apiError("Only theater owners can create theaters", 403);
+  }
+  const owner = req.user.id; // Assuming you have user authentication and the user ID is available in req.user
+  const theatreobj =  {
     name,
     address,
     city,
     location,
     owner,
-  });
+  }
+  console.log("Theater object to be created:", theatreobj); // Log the theater object for debugging
+  
+  const newTheater = new Theatre(theatreobj);
 
   await newTheater.save();
   res.status(201).json(newTheater);

@@ -6,6 +6,7 @@ export default function verifyToken(req, res, next) {
     const cookie_token = req.cookies.refreshToken;
 
     const token = scheme === "Bearer" && header_token ? header_token : cookie_token;
+    console.log("Token:", token); // Log the token for debugging
     if (!token) {
         throw new apiError("Unauthorized", 401);
     }   
