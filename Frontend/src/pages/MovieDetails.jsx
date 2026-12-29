@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { getMovie } from '../api/movie.api.js'
-import { getShows } from '../api/theatre.api.js'
+import { getShows } from '../api/theater.api.js'
 import { useCity } from '../context/CityContext.jsx'
 import TheatreCard from '../components/TheatreCard.jsx'
 import Status from '../components/Status.jsx'

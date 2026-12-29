@@ -2,6 +2,7 @@ import Theatre from "../models/theatermodel.js";
 import User from "../models/usermodel.js";
 import asyncHandler from "../util/asyncHandler.util.js";
 import apiError from "../util/error.util.js";
+import ApiResponse from "../util/apiResponce.util.js";
 
 // general controllers for theater
 const getAllTheaters = asyncHandler(async (req, res) => {
@@ -9,14 +10,26 @@ const getAllTheaters = asyncHandler(async (req, res) => {
   res.json(theaters);
 });
 
+const getOwnerTheaters = asyncHandler(async (req, res) => {
+  const ownerId = req.user.id;
+  const theaters = await Theatre.find({ owner: ownerId });
+  res.json(theaters);
+});
+
 const getTheaterById = asyncHandler(async (req, res) => {
-  const theater = await Theatre.findById(req.params.id)
-    .populate("city")
-    .populate("owner");
+  const theaterID = req.params.id;
+  const ownerID = req.user.id;
+  const theater = await Theatre.findById(theaterID)
+    .populate("owner", "username email");
+    //  console.log(ownerID)
+    //  console.log(theater)
+     if(theater.owner._id != ownerID && req.user.role !="ADMIN")throw new apiError("Owner not matched", 400);
   if (!theater) {
     throw new apiError("Theater not found", 404);
   }
-  res.json(theater);
+  return res.status(200).json(
+    new ApiResponse(200, theater, "Theater fetched successfully")
+  );
 });
 
 //user request to create theater
@@ -100,6 +113,7 @@ const deleteTheater = asyncHandler(async (req, res) => {
 export {
   getAllTheaters,
   getTheaterById,
+  getOwnerTheaters,
   createTheater,
   verifyTheater,
   suspendTheater,

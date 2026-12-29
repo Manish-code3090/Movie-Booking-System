@@ -1,29 +1,53 @@
-import {api} from "./axios.js"
+import { api } from './axios.js'
 
-export const getAllTheaters = () => {
-  return api.get("api/theater");
-};
+export const getMyTheatres = async () => {
+  const { data } = await api.get('/theater/owner')
+  return data
+}
 
-export const getTheaterById = (id) => {
-  return api.get(`api/theater/${id}`);
-};
+export const getAllTheatres = async () => {
+  const { data } = await api.get('/theater')
+  return data
+}
 
-export const createTheater = (theaterData) => {
-  return api.post("api/theater", theaterData);
-};
+export const getTheatreById = async (id) => {
+  const { data } = await api.get(`/theater/${id}`)
+  return data
+}
 
-export const verifyTheater = (id) => {
-  return api.put(`api/theater/verify/${id}`);
-};
+export const createTheatre = async (theatreData) => {
+  const { data } = await api.post('/theater', theatreData)
+  return data
+}
 
-export const suspendTheater = (id) => {
-  return api.put(`api/theater/suspend/${id}`);
-};
+export const verifyTheatre = async (id) => {
+  const { data } = await api.put(`/theater/verify/${id}`)
+  return data
+}
 
-export const reactivateTheater = (id) => {
-  return api.put(`api/theater/reactivate/${id}`);
-};
+export const suspendTheatre = async (id) => {
+  const { data } = await api.put(`/theater/suspend/${id}`)
+  return data
+}
 
-export const deleteTheater = (id) => {
-  return api.delete(`api/theater/${id}`);
-};
+export const reactivateTheatre = async (id) => {
+  const { data } = await api.put(`/theater/reactivate/${id}`)
+  return data
+}
+
+export const deleteTheatre = async (id) => {
+  const { data } = await api.delete(`/theater/${id}`)
+  return data
+}
+
+export const getShows = async ({ movieId, city, date }) => {
+  const { data } = await api.get(`/movies/${movieId}/shows`, {
+    params: { city, date }
+  })
+  return data
+}
+
+export const getShowSeats = async (showId) => {
+  const { data } = await api.get(`/shows/${showId}/seats`)
+  return data
+}

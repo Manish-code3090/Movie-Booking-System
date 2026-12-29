@@ -5,6 +5,7 @@ import {
   editShow,
   cancelShow,
   getShowById,
+  getShowsOfTheater,
 } from "../controller/shows.controller.js";
 import authMiddleware from "../middlewares/auth.middleware.js";
 import authorized from "../middlewares/authorisation.middleware.js";
@@ -17,7 +18,10 @@ show_router.post(
   createShow,
 );
 show_router.get("/", authMiddleware, getAllShows);
+
 show_router.get("/:id", authMiddleware, getShowById);
+show_router.get("/theater/:theaterId", authMiddleware, authorized("ADMIN", "SUPER_ADMIN", "THEATRE_OWNER")
+, getShowsOfTheater)
 show_router.patch(
   "/:id/edit",
   authMiddleware,
