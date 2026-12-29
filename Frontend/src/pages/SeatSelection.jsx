@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { getShowSeats } from '../api/theatre.api.js'
+// import { getShowSeats } from '../api/theater.api.js' dekhte hai bad me 
 import Seat from '../components/Seat.jsx'
 import Status from '../components/Status.jsx'
 

@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import CustomerLayout from './layouts/CustomerLayout.jsx'
 import OwnerLayout from './layouts/OwnerLayout.jsx'
-import AddTheater from './pages/theaters/AddTheater.jsx'
+import AddTheater from './pages/AddTheater.jsx'
 import AdminLayout from './layouts/AdminLayout.jsx'
 import ProtectedRoute from './routes/ProtectedRoute.jsx'
 import GuestRoute from './routes/GuestRoute.jsx'
@@ -14,7 +14,11 @@ import Login from './pages/Login.jsx'
 import Register from './pages/Register.jsx'
 import OwnerDashboard from './pages/OwnerDashboard.jsx'
 import AdminDashboard from './pages/AdminDashboard.jsx'
+import TheaterDashboard from './pages/TheaterDashboard.jsx'
 import AddMovie from './pages/AddMovie.jsx'
+import ShowDashboard from './pages/ShowDashboard.jsx'
+import CreateShow from './pages/CreateShow.jsx'
+import ScreenDashboard from './pages/ScreenDashboard.jsx'
 
 export default function App() {
   return (
@@ -35,7 +39,11 @@ export default function App() {
       <Route element={<ProtectedRoute roles={['THEATRE_OWNER']} />}>
         <Route element={<OwnerLayout />}>
           <Route path="/owner" element={<OwnerDashboard />} />
-          <Route path="/owner/theatres/create" element={<AddTheater />} />
+          <Route path="/owner/create" element={<AddTheater />} />
+          <Route path="/owner/:theaterId" element={<TheaterDashboard />} />
+          <Route path='/owner/:theaterId/shows'element ={<ShowDashboard/>} />
+          <Route path='/owner/:theaterId/shows/create'element ={<CreateShow/>} />
+          <Route path='/owner/:theaterId/screens'element ={<ScreenDashboard/>} />
         </Route>
       </Route>
       <Route element={<ProtectedRoute roles={['ADMIN']} />}>

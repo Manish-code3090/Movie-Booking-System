@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import {createTheater} from "../../api/theater.api.js";
-import '../../styles/Theater.css';
+import {createTheatre} from "../api/theater.api.js";
+import '../styles/Theater.css';
 
 function AddTheater() {
   const [form, setForm] = useState({
@@ -40,9 +40,9 @@ function AddTheater() {
 
     try {
       setStatus('Submitting...');
-      await createTheater(theaterData);
+      await createTheatre(theaterData);
       console.log(theaterData);
-      setStatus('Theater submitted successfully!');
+      setStatus('Theatre submitted successfully!');
 
       setForm({
         name: '',
@@ -61,19 +61,19 @@ function AddTheater() {
     <div className="add-theater-container">
       <div className="add-theater-card">
         <div className="theater-header">
-          <h2>Add New Theater</h2>
-          <p>Enter the details to register a new theater.</p>
+          <h2>Add New Theatre</h2>
+          <p>Enter the details to register a new theatre.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="theater-form">
 
           <div className="form-group">
-            <label htmlFor="name">Theater Name</label>
+            <label htmlFor="name">Theatre Name</label>
             <input
               id="name"
               name="name"
               type="text"
-              placeholder="Enter theater name"
+              placeholder="Enter theatre name"
               value={form.name}
               onChange={handleChange}
               required

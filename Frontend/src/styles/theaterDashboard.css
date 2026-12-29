@@ -1,0 +1,136 @@
+.theater-dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+
+.back-btn {
+  background: transparent;
+  border: none;
+  color: #ffb347;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.back-btn:hover {
+  color: #ffc56d;
+}
+
+.theater-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.theater-heading h1 {
+  margin: 0;
+  color: #eaf3f1;
+}
+
+.theater-address {
+  color: #a9c4c3;
+  margin: 8px 0 24px;
+}
+
+.theater-status {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #153940;
+  color: #ffb347;
+}
+
+.theater-status.active {
+  background: #153e34;
+  color: #8ce5b1;
+}
+
+.theater-status.inactive {
+  background: #462b30;
+  color: #ff8585;
+}
+
+.theater-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  background: #153940;
+  border: 1px solid #2a5a63;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.stat-card h3 {
+  color: #a9c4c3;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.stat-card strong {
+  color: #ffb347;
+  font-size: 32px;
+}
+
+.manage-heading {
+  margin-top: 36px;
+  margin-bottom: 16px;
+}
+
+.manage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.manage-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  background: #153940;
+  border: 1px solid #2a5a63;
+  border-radius: 12px;
+  padding: 24px;
+  color: #eaf3f1;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.manage-card:hover {
+  background: #1a4148;
+  border-color: #ffb347;
+}
+
+.manage-card h3 {
+  color: #ffb347;
+  margin-bottom: 6px;
+}
+
+.manage-card p {
+  color: #a9c4c3;
+  margin: 0;
+  font-size: 15px;
+}
+
+.manage-card span {
+  color: #ffb347;
+  font-size: 24px;
+}
+
+@media (max-width: 600px) {
+  .theater-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-grid {
+    grid-template-columns: 1fr;
+  }
+}

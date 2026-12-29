@@ -1,9 +1,11 @@
 import Show from "../models/showsmodel.js";
 import Movie from "../models/movie.model.js";
-import Screen from "../models/screenmodel.js";
+import Screen from "../models/screen.model.js";
+import Theatre from "../models/theatermodel.js";
 import asyncHandler from "../util/asyncHandler.util.js";
 import apiError from "../util/error.util.js";
 import { checkShowConflicts } from "../util/show.util.js";
+import ApiResponse from "../util/apiResponce.util.js";
 
 export const createShow = asyncHandler(async (req, res) => {
   const {
@@ -16,7 +18,7 @@ export const createShow = asyncHandler(async (req, res) => {
   if (!movie || !theater || !screen || !startTime) {
     throw new apiError("Missing required fields", 400);
   }
-  await checkShowConflicts(screen, theater, startTime, movie, bufferTime);
+ const overlappingShow=  await checkShowConflicts(screen, theater, startTime, movie, bufferTime);
 
   if (overlappingShow) {
     throw new apiError("Show time conflicts with existing show", 400);
@@ -40,6 +42,14 @@ export const getAllShows = asyncHandler(async (req, res) => {
     .populate("screen", "name");
   res.json(shows);
 });
+export const getShowsOfTheater = asyncHandler(async (req,res) => {
+  const theatreId = req.params.theaterId;
+ const shows = await Show.find({theatreId})
+ if(!shows)throw new apiError("show not found on this theater", 400)
+return res.json(
+    new ApiResponse(200, shows, "Found shows from this theater")
+)
+})
 export const getShowById = asyncHandler(async (req, res) => {
   const show = await Show.findById(req.params.id)
     .populate("movie", "title duration")
